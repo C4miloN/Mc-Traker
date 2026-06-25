@@ -1,38 +1,44 @@
 # ⛏ Mc-Tracker
 
-Aplicación que detecta automáticamente cuando abres y cierras **Minecraft Java Edition** y registra el tiempo jugado.
+[![Release](https://img.shields.io/badge/download-latest-blue?style=flat-square)](https://github.com/C4miloN/Mc-Traker/releases)
 
-## Características
+Desktop app that automatically detects when you open and close **Minecraft Java Edition** and tracks your play time.
 
-- **Detección automática** — detecta cuando Minecraft (`javaw.exe`) se abre y se cierra cada 60 segundos
-- **Registro en JSON** — guarda toda la información en `sessions.json` (fecha, inicio, fin, duración)
-- **Tiempo total acumulado** — suma automática de todas las sesiones
-- **Interfaz oscura** — hecha con tkinter, tema oscuro
-- **Bandeja del sistema** — al minimizar se oculta en la bandeja
-- **Inicio con Windows** — opción para que arranque automáticamente al encender el PC
-- **Exportable a .exe** — se puede compilar en un solo ejecutable portable
+## Features
 
-## Requisitos
+- **Auto-detection** — detects when Minecraft (`javaw.exe`) starts and stops every 60 seconds
+- **JSON logging** — saves all session data to `sessions.json` (date, start, end, duration)
+- **Total play time** — automatically accumulated across all sessions
+- **Dark UI** — built with tkinter, dark theme
+- **System tray** — minimizes to the system tray
+- **Start with Windows** — option to launch automatically on boot
+- **Portable .exe** — can be compiled into a single executable
 
-- Python 3.8 o superior
-- Dependencias: `pip install -r requirements.txt`
+## Downloads
 
-## Uso
+Pre-built executables are available on the [Releases page](https://github.com/C4miloN/Mc-Traker/releases).
+
+## Requirements (for running from source)
+
+- Python 3.8+
+- Dependencies: `pip install -r requirements.txt`
+
+## Usage
 
 ```bash
 python main.py
 ```
 
-### Compilar a .exe
+### Build to .exe
 
 ```bash
 pip install pyinstaller
-pyinstaller --onefile --windowed --name "Mc-Tracker" --add-data "sessions.json;." main.py
+pyinstaller --onefile --windowed --name "Mc-Tracker" main.py
 ```
 
-El `.exe` se generará en la carpeta `dist/`.
+The `.exe` will be in the `dist/` folder.
 
-## Estructura del JSON
+## JSON structure
 
 ```json
 {
@@ -48,12 +54,13 @@ El `.exe` se generará en la carpeta `dist/`.
 }
 ```
 
-## Controles
+## Controls
 
-| Botón | Acción |
-|-------|--------|
-| 🔄 Actualizar | Recarga los datos desde el JSON |
-| 📋 Registro | Abre el archivo `sessions.json` |
-| ☐ Iniciar con Windows | Agrega/quita la entrada de auto-arranque |
-| Minimizar (—) | Oculta la ventana a la bandeja del sistema |
-| Cerrar (X) | Cierra la aplicación completamente |
+| Button | Action |
+|--------|--------|
+| 🔄 Refresh | Reload session data from JSON |
+| 📋 Log | Open `sessions.json` file |
+| ☐ Start with Windows | Add/remove auto-start registry entry |
+| ☐ Start minimized to tray | Launch directly to system tray |
+| Minimize (—) | Hide window to system tray |
+| Close (X) | Exit the application completely |
