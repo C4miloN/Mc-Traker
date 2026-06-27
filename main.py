@@ -57,7 +57,7 @@ class McTrackerApp:
         self.root = MinToTrayTk()
         self.root.title("Mc-Tracker")
         #self.root.geometry("380x480")
-        self.root.geometry("380x570")
+        self.root.geometry("380x620")
         self.root.resizable(False, False)
         self.root.configure(bg=BG)
 
@@ -69,6 +69,7 @@ class McTrackerApp:
 
         self.auto_start_var = tk.BooleanVar(value=self._is_auto_start())
         self.minimize_start_var = tk.BooleanVar(value=get_config("minimize_start", False))
+        self.minimize_close_var = tk.BooleanVar(value=get_config("minimize_on_close", False))
 
         self._build_ui()
 
@@ -239,6 +240,45 @@ class McTrackerApp:
         )
         cb2.pack(anchor="w", pady=(5, 0))
 
+        cb3 = tk.Checkbutton(
+            auto_frame, text="Minimize to tray on close",
+            variable=self.minimize_close_var,
+            command=self._toggle_minimize_on_close,
+            font=FONT, fg=FG, bg=BG, selectcolor=BG,
+            activebackground=BG, activeforeground=FG,
+            highlightthickness=0
+        )
+        cb3.pack(anchor="w", pady=(5, 0))
+
+        footer = tk.Frame(main, bg=BG)
+        footer.pack(side="bottom", fill="x", pady=(10, 0))
+
+        tk.Label(
+            footer, text="by ", font=("Segoe UI", 8),
+            fg=FG2, bg=BG
+        ).pack(side="left")
+
+        donate_link = tk.Label(
+            footer, text="C4miloN",
+            font=("Segoe UI", 8, "underline"), fg=ACCENT, bg=BG,
+            cursor="hand2"
+        )
+        donate_link.pack(side="left")
+        donate_link.bind("<Button-1>", lambda e: self._open_profile())
+
+        tk.Label(
+            footer, text="  |  ", font=("Segoe UI", 8),
+            fg=FG2, bg=BG
+        ).pack(side="left")
+
+        donate_link2 = tk.Label(
+            footer, text="☕ Donate",
+            font=("Segoe UI", 8, "underline"), fg=ACCENT, bg=BG,
+            cursor="hand2"
+        )
+        donate_link2.pack(side="left")
+        donate_link2.bind("<Button-1>", lambda e: self._open_donate())
+
     def _add_rounded_bg(self, frame, color):
         frame.config(highlightbackground=color, highlightcolor=color)
 
@@ -298,6 +338,13 @@ class McTrackerApp:
         if os.path.exists(DATA_FILE):
             os.startfile(DATA_FILE)
 
+    def _open_donate(self):
+        import webbrowser
+        webbrowser.open("https://www.paypal.com/paypalme/c4milon")
+    def _open_profile(self):
+        import webbrowser
+        webbrowser.open("https://x.com/C4miloN")
+
     def _toggle_auto_start(self):
         enabled = self.auto_start_var.get()
         key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, REG_KEY, 0,
@@ -319,6 +366,9 @@ class McTrackerApp:
     def _toggle_minimize_start(self):
         set_config("minimize_start", self.minimize_start_var.get())
 
+    def _toggle_minimize_on_close(self):
+        set_config("minimize_on_close", self.minimize_close_var.get())
+
     def _start_minimized(self):
         self.root.withdraw()
 
@@ -337,7 +387,10 @@ class McTrackerApp:
             return False
 
     def _on_close(self):
-        self._quit_app()
+        if self.minimize_close_var.get():
+            self.root.withdraw()
+        else:
+            self._quit_app()
 
     def _quit_app(self):
         self._running = False
