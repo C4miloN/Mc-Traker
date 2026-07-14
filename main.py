@@ -341,6 +341,7 @@ class McTrackerApp:
     def _open_donate(self):
         import webbrowser
         webbrowser.open("https://www.paypal.com/paypalme/c4milon")
+        
     def _open_profile(self):
         import webbrowser
         webbrowser.open("https://x.com/C4miloN")

@@ -59,9 +59,25 @@ def end_session(fin):
     save_data(data)
 
 
+HEARTBEAT_FILE = os.path.join(BASE_DIR, ".heartbeat")
+
+
 def has_open_session():
     data = load_data()
     return any(s["fin"] is None for s in data["sesiones"])
+
+
+def write_heartbeat():
+    with open(HEARTBEAT_FILE, "w") as f:
+        f.write(datetime.now().isoformat())
+
+
+def read_heartbeat():
+    try:
+        with open(HEARTBEAT_FILE, "r") as f:
+            return datetime.fromisoformat(f.read().strip())
+    except (FileNotFoundError, ValueError):
+        return None
 
 
 def get_last_completed_session():
