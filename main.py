@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 import sys
 import os
 import winreg
@@ -14,6 +14,7 @@ from storage import (
     get_config, set_config
 )
 from tracker import MinecraftTracker
+from export_excel import export_to_excel
 
 
 BG = "#1e1e1e"
@@ -216,6 +217,7 @@ class McTrackerApp:
 
         self._create_button(btn_frame, "🔄 Refresh", self._refresh, GREEN)
         self._create_button(btn_frame, "📋 Log", self._open_log, ACCENT)
+        self._create_button(btn_frame, "📊 Excel", self._export_excel, "#ffb86c")
 
         auto_frame = tk.Frame(main, bg=BG)
         auto_frame.pack(fill="x", pady=(15, 0))
@@ -337,6 +339,28 @@ class McTrackerApp:
     def _open_log(self):
         if os.path.exists(DATA_FILE):
             os.startfile(DATA_FILE)
+
+    def _export_excel(self):
+        try:
+            path = export_to_excel(DATA_FILE)
+        except ValueError as e:
+            messagebox.showwarning("📊 Export to Excel", str(e), parent=self.root)
+            return
+        except Exception as e:
+            messagebox.showerror(
+                "📊 Export to Excel", f"An error occurred while exporting:\n{e}",
+                parent=self.root
+            )
+            return
+        try:
+            os.startfile(path)
+        except OSError:
+            pass
+        messagebox.showinfo(
+            "📊 Export to Excel",
+            f"Report generated successfully:\n{path}",
+            parent=self.root
+        )
 
     def _open_donate(self):
         import webbrowser

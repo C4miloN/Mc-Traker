@@ -60,6 +60,7 @@ The `.exe` will be in the `dist/` folder.
 |--------|--------|
 | 🔄 Refresh | Reload session data from JSON |
 | 📋 Log | Open `sessions.json` file |
+| 📊 Excel | Export `sessions.json` to an Excel report (`Sesiones` table, `Calculos`, `Dashboard` with charts) |
 | ☐ Start with Windows | Add/remove auto-start registry entry |
 | ☐ Start minimized to tray | Launch directly to system tray |
 | Minimize (—) | Hide window to system tray |
